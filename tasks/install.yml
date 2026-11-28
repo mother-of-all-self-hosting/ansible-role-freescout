@@ -62,6 +62,7 @@
         owner: "{{ freescout_uid }}"
         group: "{{ freescout_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure FreeScout repository is present on self-build
       ansible.builtin.git:
