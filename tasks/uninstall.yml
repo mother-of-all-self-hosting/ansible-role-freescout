@@ -64,6 +64,7 @@
               {{ freescout_container_network }}
           register: freescout_network_deletion_result
           changed_when: freescout_container_network in freescout_network_deletion_result.stdout
+          failed_when: freescout_network_deletion_result.rc != 0 and 'not found' not in freescout_network_deletion_result.stderr
 
 - name: Check existence of FreeScout local data path
   ansible.builtin.stat:
