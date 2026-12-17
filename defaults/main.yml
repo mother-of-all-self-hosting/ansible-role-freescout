@@ -38,7 +38,8 @@ freescout_container_image_registry_prefix_upstream: "{{ freescout_container_imag
 freescout_container_image_registry_prefix_upstream_default: ghcr.io/
 
 freescout_container_image_self_build: false
-freescout_container_image_self_build_name: "etkecc/freescout:{{ freescout_container_image_self_build_repo_version }}"
+# Includes the FreeScout version: the image is only rebuilt when its recipe changes or this tag is missing.
+freescout_container_image_self_build_name: "etkecc/freescout:{{ freescout_container_image_self_build_repo_version }}-{{ freescout_version }}"
 freescout_container_image_self_build_repo: "https://github.com/etkecc/freescout.git"
 freescout_container_image_self_build_repo_version: main
 freescout_container_image_self_build_src_files_path: "{{ freescout_base_path }}/docker-src"
